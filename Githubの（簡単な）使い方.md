@@ -2,9 +2,13 @@
 
 githubのリポジトリ（フォルダ）をローカルにクローン（インストール）してください。
 ```
-cd <your working repository>
-git@github.com:oist/optinist.git
+> cd <your working repository>
+> git@github.com:oist/optinist.git
 ```
+
+
+
+***
 
 ## 作業ブランチの確認
 ブランチとは、
@@ -13,8 +17,8 @@ git@github.com:oist/optinist.git
 
 optinistディレクトリに移動し、作業ブランチを確認してください。
 ```
-cd optinist
-git branch
+> cd optinist
+> git branch
 ```
 
 おそらくこのように表示されると思います。mainブランチは開発のメインとなるブランチであるため、直接は書き込まずに開発メンバーと確認したコードのみを書き込むブランチになります。したがって、mainブランチに影響を与えないように新しいブランチを作成して開発を行います。
@@ -22,27 +26,31 @@ git branch
 *main
 ```
 
+***
+
 ## ブランチの作成
 ブランチを作成します。（-bオプションは、ブランチを作成したと同時に、そのブランチに移動するというオプションです。）
 ```
-git checkout -b <branch name>
+> git checkout -b <branch name>
 ```
 
-例として「doya_lab」というブランチを作成します。
+例として「doyalab」というブランチを作成します。
 ```
-git checkout -b doya_lab
+> git checkout -b doyalab
 ```
 
 作業ブランチを確認します。
 ```
-git branch
+> git branch
 ```
 
-おそらくこのように表示されると思います。今は「doya_lab」ブランチで作業していることになります。
+おそらくこのように表示されると思います。今は「doyalab」ブランチで作業していることになります。
 ```
 main
-*doya_lab
+*doyalab
 ```
+
+***
 
 ## コードの追加の前準備
 gitでは以下のような流れが有ります。
@@ -56,11 +64,33 @@ commitする前のgit addとはなにか、
 要するに、commitしたいファイル（バージョン管理したいファイル）だけを選択する作業です。
 
 
+commitとはなにか、
+> ファイルの変更や追加などを保存しておく必要があります。そのためのコマンドがgit commitです。
+
+要するに、commitして初めてgitでバージョンが管理されます。
+
+過去のcommitログは以下のコマンドで確認できます。
+```
+> git log --oneline
+```
+
+以下の用に表示されます。左がgitバージョンのハッシュID。右がそのときのコメント。
+例えば、「72e0acb」では、dataloaderを追加したと分かります。
+```
+287cf07 (HEAD -> main, origin/main) add
+72e0acb add sample dataloader
+69b8b7c initial commit
+```
+
+***
+
+
+
 ## ステージングの確認
 現在のブランチのファイルで、どれがaddされていないか、どれがcommitされていないかを確認するコマンドがgit statusです。
 以下のコマンドを打ちます。
 ```
-git status
+> git status
 ```
 
 ↓↓ 新しいファイルがない or 全てcommitが完了しているとき、↓↓
@@ -77,8 +107,94 @@ Changes not staged for commit:
 	modified:   Untitled.ipynb
 ```
 
+***
 
-doya_labブランチにコードを追加します。
+## コードの追加
+doyalabブランチにコードを追加します。
+```
+> mkdir sample_code
+```
+sample_codeディレクトリの中にコードを追加して下さい。
+
+git statusで追加したコードのステージを確認します。
+```
+> git status
 ```
 
+以下のように表示されると思います。
 ```
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+	modified:   sample_code/<filename>
+```
+
+***
+
+## git add & git commit
+追加したコードをgitで追跡させます。
+commitしたいファイルをaddします。
+
+```
+> git add <file name>
+```
+
+全てのファイルをaddしたい場合は次のようにできます。
+```
+> git add .
+```
+
+addされているかの確認。
+```
+> git status
+```
+
+以下のように、さきほどとは違ったメッセージが返ってくる。
+```
+コミット予定の変更点:
+  (use "git reset HEAD <file>..." to unstage)
+
+	modified:   Untitled.ipynb
+```
+
+このファイルをcommitする。
+commitコマンドは以下のように追加します。
+```
+> git commit "<コメント>"
+```
+
+例えば今回だと、
+```
+> git commit "add pipeline sample"
+```
+などと書きます。
+
+
+***
+
+
+### コミットの確認
+commitログに新しいcommitが追加されていることを確認します。
+うまくいっていれば"add pipeline sample"の行が追加されています。
+```
+> git log --oneline
+```
+
+
+### githubにpushする
+今までのbranchとcommitをgithubにpushすることで、他の開発者からでも見えるようにします。
+```
+> git push origin doyalab
+```
+
+originというのはgithubのurlを指しています。originが指している先は次のコマンドで確認できます。
+```
+> git remote -v
+```
+
+doyalabのbranchが追加されているかは、githubから確認できます。<>codeの下にあるmainと書かれたボタンでbranch一覧を確認できます。
+https://github.com/oist/optinist
+
+参考:
+https://docs.github.com/ja/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository
