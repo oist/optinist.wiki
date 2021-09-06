@@ -44,7 +44,40 @@ main
 *doya_lab
 ```
 
-## コードの書き込み
+## コードの追加の前準備
+gitでは以下のような流れが有ります。
+> 新しいコードの追加 → git add → git commit
+
+追加したコードをcommitをすることで、追加したコードを記憶しておき、gitのソースコードバージョン管理としての役割を果たします。（main_v1.py, main_v2.pyなどファイルをコピーして管理する必要がなくなります。）
+
+commitする前のgit addとはなにか、
+>「git add」コマンドでコミットしたいファイルを「インデックス」あるいは「ステージングエリア」と呼ばれる領域に追加します。ステージングはその中からコミットに含めたい変更を選別する作業といえます。
+
+要するに、commitしたいファイル（バージョン管理したいファイル）だけを選択する作業です。
+
+
+## ステージングの確認
+現在のブランチのファイルで、どれがaddされていないか、どれがcommitされていないかを確認するコマンドがgit statusです。
+以下のコマンドを打ちます。
+```
+git status
+```
+
+↓↓ 新しいファイルがない or 全てcommitが完了しているとき、↓↓
+```
+nothing to commit, working tree clean
+```
+
+↓↓ まだaddまたは、commitされていないファイルがあるとき ↓↓
+```
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+	modified:   Untitled.ipynb
+```
+
+
 doya_labブランチにコードを追加します。
 ```
 
