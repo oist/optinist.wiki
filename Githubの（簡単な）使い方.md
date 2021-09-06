@@ -1,12 +1,14 @@
 ## リポジトリのインストール
 
-githubのリポジトリ（フォルダ）をローカルにクローン（インストール）してください。
+githubのリポジトリ（フォルダ）をローカルにclone（インストール）してください。
 ```
 > cd <your working repository>
 > git@github.com:oist/optinist.git
 ```
 
-
+そもそもcloneできないpermission errorが出るなどの場合は、githubに公開鍵を設定していない可能性があります。
+以下のURLを参考にgithubに公開鍵を追加してください。
+https://docs.github.com/ja/github/authenticating-to-github/troubleshooting-ssh/error-permission-denied-publickey
 
 ***
 
