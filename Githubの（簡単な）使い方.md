@@ -188,6 +188,7 @@ commitログに新しいcommitが追加されていることを確認します�
 > git log --oneline
 ```
 
+***
 
 ### githubにpushする
 今までのbranchとcommitをgithubにpushすることで、他の開発者からでも見えるようにします。
