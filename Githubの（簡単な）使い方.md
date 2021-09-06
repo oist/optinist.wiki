@@ -162,10 +162,11 @@ addされているかの確認。
 	modified:   Untitled.ipynb
 ```
 
-このファイルをcommitする。
+この変更をcommitする。
 commitコマンドは以下のように追加します。
+* commitしたくないファイル（まだ未完成のファイル）がある場合は、ファイルをaddする前に戻してください。「git reset HEAD <file name>」でできます。
 ```
-> git commit "<コメント>"
+> git commit "コメント"
 ```
 
 例えば今回だと、
