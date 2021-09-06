@@ -79,6 +79,7 @@ commitとはなにか、
 
 以下の用に表示されます。左がgitバージョンのハッシュID。右がそのときのコメント。
 例えば、「72e0acb」では、dataloaderを追加したと分かります。
+このように、このcommitで何を追加したのかが分かると、後でバグがあってファイルを戻したい場合などに簡単に過去のcommitに戻ることができます。
 ```
 287cf07 (HEAD -> main, origin/main) add
 72e0acb add sample dataloader
