@@ -201,5 +201,5 @@ originというのはgithubのurlを指しています。originが指してい�
 doyalabのbranchが追加されているかは、githubから確認できます。<>codeの下にあるmainと書かれたボタンでbranch一覧を確認できます。
 https://github.com/oist/optinist
 
-参考:
+branch一覧を確認方法
 https://docs.github.com/ja/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-and-deleting-branches-within-your-repository
