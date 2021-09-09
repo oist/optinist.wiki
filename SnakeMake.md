@@ -9,3 +9,8 @@ SnakeMakeはワークフローを記述するためのライブラリ。
 - docker実行も可能。
 - ワークフローの図も出力して可視化することができる。
 - dry_runでsnakemakeが正しく書かれているかを確認ができる。
+
+### SnakeMakeをOptinistに使う意義
+複数のデータファイル入力、ワークフローの分岐、並列プロセス実行、docker実行などを記述できる点では良いと思った。
+OptinistのCUIのWrapperを作る上ではSnakemakeを意識した実装はいらないと判断した。Wrapperを作って、それを並列実行するのにSnakemakeを使うという感覚。
+一方でGUIでは、並列実行のフローが記述されるため、GUIのフローを実行するためにSnakemakeは使えると思っている。
