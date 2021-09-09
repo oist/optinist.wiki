@@ -168,12 +168,12 @@ addされているかの確認。
 commitコマンドは以下のように追加します。
 * commitしたくないファイル（まだ未完成のファイル）がある場合は、ファイルをaddする前に戻してください。「git reset HEAD <file name>」でできます。
 ```
-> git commit "コメント"
+> git commit -m"コメント"
 ```
 
 例えば今回だと、
 ```
-> git commit "add pipeline sample"
+> git commit -m"add pipeline sample"
 ```
 などと書きます。
 
