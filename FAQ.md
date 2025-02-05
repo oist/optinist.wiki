@@ -21,7 +21,7 @@ Error:
 ## Workflow
 
 Question: Why does first time running OptiNiSt take so long? After the first time, it is much faster.
-Answer: During the first time running nodes, a new conda environment is created. In the case of CaImAn or Suite2p, this takes a long time as these toolboxes are installed from scratch. On subsequent runs the cached conda environment can be used, so running workflows is much faster. 
+* Answer: During the first time running nodes, a new conda environment is created. In the case of CaImAn or Suite2p, this takes a long time as these toolboxes are installed from scratch. On subsequent runs the cached conda environment can be used, so running workflows is much faster. 
 
 ***
 
