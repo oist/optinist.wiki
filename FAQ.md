@@ -21,7 +21,7 @@ Question:
 ### Native
 #### Mac
 #### Windows
-* Situation: Building wheel for datrie (pyproject.toml) did not run successfully.
+* Situation: Installing developer mode with poetry. Building wheel for datrie (pyproject.toml) did not run successfully.
 * Error log: 
 > Failed to build datrie
 >
