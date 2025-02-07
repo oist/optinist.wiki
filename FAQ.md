@@ -21,6 +21,17 @@ Question:
 ### Native
 #### Mac
 #### Windows
+* Situation: Building wheel for datrie (pyproject.toml) did not run successfully.
+* Error log: 
+> Failed to build datrie
+>
+> ERROR: Failed to build one or more wheels
+* Cause: In windows, datrie package requires Microsoft Visual C++ 14.0 or greater to build
+* Related: [Issue]()
+* Solution: Go to the [Microsoft Visual C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) page. During the installation, make sure to select the "Desktop development with C++" workload.
+
+***
+
 #### Linus
 
 ## Workflow
