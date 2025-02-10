@@ -73,6 +73,15 @@ Error: func.py died with Signals.SIGSEGV: 11
   * Turning On / Off Rosetta in Docker may also help (in some cases turning on, in others turning off seemed to work). Go to Dockerhub, Virtual Machine Options and turn on/off Rosetta option
 
 
+***
+Error: LCCD fails with short videos
+* Situation: LCCD is not robust for videos with less than 300 time-points. 
+* Error log: 
+* Cause: 
+* Related: [408](https://github.com/arayabrain/barebone-studio/issues/408)
+* Solution: 
+
+
 ## Visualize
 
 ## Record
