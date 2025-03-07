@@ -94,7 +94,8 @@ Error: OptiNiSt does not currently accept 2-channel data correctly
 snakemake.exceptions.LockException()\nsnakemake.exceptions.LockException
 * Situation: This is an issue that occurs when Snakemake detects that another process might be using the same working directory. This can occur when trying to RUN snakemake while processing is still on-going.
 * Error log:  
-> ERROR - smk_status_logger.py ... raise snakemake.exceptions.LockException()\nsnakemake.exceptions.LockException: Error: Directory cannot be locked. Please make sure that no other Snakemake process is trying to create the same files in the following directory:\n/app\nIf you are sure that no other instances of snakemake are running on this directory, the remaining lock was likely caused by a kill signal or a power loss. It can be removed with the --unlock argument.\n', 'timestamp': }
+> ERROR - smk_status_logger.py
+> raise snakemake.exceptions.LockException()\nsnakemake.exceptions.LockException: Error: Directory cannot be locked. Please make sure that no other Snakemake process is trying to create the same files in the following directory:\n/app\nIf you are sure that no other instances of snakemake are running on this directory, the remaining lock was likely caused by a kill signal or a power loss. It can be removed with the --unlock argument.\n', 'timestamp': }
 * Cause: Snakemake running multiple files in the same directory.
 * Related:
 * Solution: Wait for snakemake to finish processing and saving data. And / or create a new workflow and RUN ALL. 
