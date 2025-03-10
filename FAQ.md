@@ -103,6 +103,12 @@ snakemake.exceptions.LockException()\nsnakemake.exceptions.LockException
 
 ***
 
+Error: No Snakemake process found.
+* Situation: Importing workflow and selecting RUN
+* Error log: No Snakemake process found.
+* Cause: Selected workflow does not have the processed data. Selecting RUN is not possible as this checks the snakemake workflow record and determines if any parameters have been changed. However, in the case a workflow has been imported, RUN has no file to check, causing an error.
+* Solution: Select RUN ALL to rerun analysis.
+
 ## Visualize
 
 ## Record
