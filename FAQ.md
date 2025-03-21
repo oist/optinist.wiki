@@ -28,6 +28,7 @@ Error: Upgrading to OptiNiSt version 2
 > studio-dev-be-1 exited with code 1
 * Cause: Version 1 used python 3.8, while version 2 uses python 3.9
 * Solution: 
+
 `docker compose -f docker-compose.yml down`
 
 `docker compose -f docker-compose.yml build --no-cache`
