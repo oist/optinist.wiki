@@ -18,6 +18,19 @@ Question:
 
 ## Installation
 ### Docker
+
+Error: Upgrading to OptiNiSt version 2
+* Situation: Error starting Docker with OptiNiSt ver 2, after previously having used ver 1
+* Error log: 
+> studio-dev-be-1   |   File "/app/studio/app/common/core/utils/log_reader.py", line 23, in LogRecordReader
+> studio-dev-be-1   |     def __init__(self, levels: list[LogLevel], **kwargs) -> None:
+> studio-dev-be-1   | TypeError: 'type' object is not subscriptable
+> studio-dev-be-1 exited with code 1
+* Cause: Version 1 used python 3.8, while version 2 uses python 3.9
+* Solution: 
+`docker compose -f docker-compose.yml down`
+`docker compose -f docker-compose.yml build --no-cache`
+
 ### Native
 #### Mac
 #### Windows
@@ -31,7 +44,7 @@ Question:
 
 ***
 
-#### Linus
+#### Linux
 
 ## Workflow
 
