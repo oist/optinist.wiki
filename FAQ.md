@@ -78,6 +78,14 @@ convert_workflow_file(input_file, output_file)
 
 ***
 
+Error: Worflow cannot be cancelled and will not stop
+* Situation: You are trying to cancel a workflow but cancelling is not possible, and it is not possible to delete the workflow using Record.
+* Error log: 
+* Cause: It is not possible to cancel workflows during certain points of the processing. 
+* Solution: Open your OptiNiSt saving dir ([Mac](https://optinist.readthedocs.io/en/latest/installation/users/mac.html#set-saving-directory), [Windows](https://optinist.readthedocs.io/en/latest/installation/users/windows_native.html#set-saving-directory), [Linux](https://optinist.readthedocs.io/en/latest/installation/users/linux.html#set-saving-directory)), and delete the folder of the problematic Workflow. You can check the id of the problematic workflow in the Record tab.
+
+***
+
 Error: func.py died with Signals.SIGKILL: 9
 * Situation: When using Docker, CaImAn is executed in workflow (may occur with with nodes too)
 * Error log: python /app/.snakemake/scripts/xxxxxxxxxxx.func.py\' died with <Signals.SIGKILL: 9>.
