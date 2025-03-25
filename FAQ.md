@@ -78,7 +78,7 @@ convert_workflow_file(input_file, output_file)
 
 ***
 
-Error: Worflow cannot be cancelled and will not stop
+Error: Workflow cannot be cancelled and will not stop
 * Situation: You are trying to cancel a workflow but cancelling is not possible, and it is not possible to delete the workflow using Record.
 * Error log: 
 * Cause: It is not possible to cancel workflows during certain points of the processing. 
