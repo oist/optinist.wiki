@@ -55,6 +55,23 @@ Question: Why does first time running OptiNiSt take so long? After the first tim
 
 ***
 
+Error: Yaml file error (ver 1 -> ver 2)
+* Situation: Using workflows/ workflow.yaml created using OptiNiSt version 1 will not work. 
+* Error log: 
+* Cause: In the upgrade to OptiNiSt version 2, the parameter input structure was reorganised. Workflows created in  OptiNiSt version 1 and reproduced in version 2, as well as [workflow.yaml](ImportWorkflowYaml) produced and saved in version 1 and imported in version 2, will not work.
+* Solution: To reproduce a version 1 Workflow, a conversion script is provided, in the form of a IPython notebook. Follow this procedure:
+1. Download workflow from Record tab
+2. Open notebooks/yaml-converter.ipynb
+3. Setup environment following instructions at the top of yaml-converter.ipynb
+4. Convert files using the section at the bottom of yaml-converter.ipynb
+```python
+input_file = ".yaml"
+output_file = ".yaml" # any name you want
+convert_workflow_file(input_file, output_file)
+```
+
+***
+
 Error: func.py died with Signals.SIGKILL: 9
 * Situation: When using Docker, CaImAn is executed in workflow (may occur with with nodes too)
 * Error log: python /app/.snakemake/scripts/xxxxxxxxxxx.func.py\' died with <Signals.SIGKILL: 9>.
@@ -99,11 +116,11 @@ Error: LCCD fails with short videos
 ***
 
 Error: OptiNiSt does not currently accept 2-channel data correctly
-* Situation: 
+* Situation: 2 channel data is currently not accepted correctly. This may be addressed in a later version. 
 * Error log: 
 * Cause: 
 * Related: [Issue 411](https://github.com/arayabrain/barebone-studio/issues/411)
-* Solution: 
+* Solution: Separate channels into separate files and then upload to OptiNiSt.
 
 ***
 snakemake.exceptions.LockException()\nsnakemake.exceptions.LockException
