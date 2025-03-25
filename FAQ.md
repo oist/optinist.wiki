@@ -55,9 +55,14 @@ Question: Why does first time running OptiNiSt take so long? After the first tim
 
 ***
 
-##### Error: Yaml file error (ver 1 -> ver 2)
-* Situation: Using workflows/ workflow.yaml created using OptiNiSt version 1 will not work. 
+##### Error: Yaml file error
+<!-- Don't change this file name as used in URL-->
+* Situation: Using workflows/ workflow.yaml created using OptiNiSt version 1 will not work with version 2
 * Error log: 
+
+> Invalid Workflow yaml param: [soma_crop]. See https://github.com/oist/optinist/wiki/FAQ
+> 'Workflow yaml error, see FAQ'
+
 * Cause: In the upgrade to OptiNiSt version 2, the parameter input structure was reorganised. Workflows created in  OptiNiSt version 1 and reproduced in version 2, as well as [workflow.yaml](ImportWorkflowYaml) produced and saved in version 1 and imported in version 2, will not work.
 * Solution: To reproduce a version 1 Workflow, a conversion script is provided, in the form of a IPython notebook. Follow this procedure:
 1. Download workflow from Record tab
