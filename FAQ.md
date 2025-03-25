@@ -64,6 +64,7 @@ Error: Yaml file error (ver 1 -> ver 2)
 2. Open notebooks/yaml-converter.ipynb
 3. Setup environment following instructions at the top of yaml-converter.ipynb
 4. Convert files using the section at the bottom of yaml-converter.ipynb
+5. Upload converted .yaml files on OptiNiSt Workflow page
 ```python
 input_file = ".yaml"
 output_file = ".yaml" # any name you want
