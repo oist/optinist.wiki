@@ -34,6 +34,17 @@ Error: Upgrading to OptiNiSt version 2
 `docker compose -f docker-compose.yml build --no-cache`
 
 ### Native
+
+Error: Python 3.8 -> 3.9 upgrade
+* Situation: Python 3.8 -> 3.9 upgrade (ver 1 -> ver 2)
+* Error log: 
+* Cause: Python 3.8 -> 3.9
+* Solution: For developers, it may be necessary to manually remove existing conda environments that were produced using python 3.8. This can be done:
+1. Check conda envs: `conda env list`
+2. Remove existing envs: `rm -r {OPTINIST FOLDER PATH}/.snakemake/conda/*`
+
+***
+
 #### Mac
 #### Windows
 * Situation: Installing developer mode with poetry. Building wheel for datrie (pyproject.toml) did not run successfully.
