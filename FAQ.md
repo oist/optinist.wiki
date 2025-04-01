@@ -66,6 +66,18 @@ Question: Why does first time running OptiNiSt take so long? After the first tim
 
 ***
 
+Question: Is it possible to use different versions of nodes/algorithms?
+* Answer: Yes, you can use different versions of nodes or algorithms by modifying the function YAML files (located at wrappers/{node}/params/{function}.yaml).
+
+However, be aware of these limitations:
+* Version changes may require additional package dependencies
+* Debugging is often necessary when changing versions
+* Major version upgrades may change parameter names or structures, requiring updates to OptiNiSt wrapper algorithms. CaImAn includes some backward compatibility features that allow it to interpret and convert parameters from previous versions, however, Suite2p can be more difficult to up/downgrade. 
+
+* **Important:** You cannot change the Python version within the YAML conda environment. For example, attempting to use Python 3.8 in OptiNiSt ver2 (which uses Python 3.9) fails because Snakemake attempts to import modules from the incorrect Python version, resulting in errors.
+
+***
+
 ##### Error: Yaml file error
 <!-- Don't change this file name as used in URL-->
 * Situation: Using workflows/ workflow.yaml created using OptiNiSt version 1 will not work with version 2
@@ -148,7 +160,8 @@ Error: OptiNiSt does not currently accept 2-channel data correctly
 * Solution: Separate channels into separate files and then upload to OptiNiSt.
 
 ***
-snakemake.exceptions.LockException()\nsnakemake.exceptions.LockException
+
+Error: snakemake.exceptions.LockException()\nsnakemake.exceptions.LockException
 * Situation: This is an issue that occurs when Snakemake detects that another process might be using the same working directory. This can occur when trying to RUN snakemake while processing is still on-going.
 * Error log:  
 > ERROR - smk_status_logger.py
@@ -166,6 +179,15 @@ Error: No Snakemake process found.
 * Cause: Selected workflow does not have the processed data. Selecting RUN is not possible as this checks the snakemake workflow record and determines if any parameters have been changed. However, in the case a workflow has been imported, RUN has no file to check, causing an error.
 * Solution: Select RUN ALL to rerun analysis.
 
+***
+
+Error: raise ValueError("Snakemake requires at least Python 3.9.")
+* Situation: Changing the yaml settings of a node wrapper to include python 3.8
+* Cause: It is not possible to run conda environments which specify python 3.8, within snakemake running on python 3.9
+* Related: [Issue](https://github.com/arayabrain/barebone-studio/issues/698#issuecomment-2765077897)
+* Solution: Downgrade to OptiNiSt version 1.3 to use python 3.8 environment, or find a version more recent version of your package that works with python 3.9. 
+
+***
 ## Visualize
 
 ## Record
