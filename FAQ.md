@@ -67,12 +67,12 @@ Question: Why does first time running OptiNiSt take so long? After the first tim
 ***
 
 Question: Is it possible to use different versions of nodes/algorithms?
-* Answer: Yes, you can use different versions of nodes or algorithms by modifying the function YAML files (located at wrappers/{node}/params/{function}.yaml).
+* Answer: In the standard user mode (pip install), it is not possible to specify algorithm node versions. However, in developer mode, yes, you can use different versions of nodes or algorithms by modifying the function YAML files (located at wrappers/{node}/params/{function}.yaml).
 
-However, be aware of these limitations:
-* Version changes may require additional package dependencies
-* Debugging is often necessary when changing versions
-* Major version upgrades may change parameter names or structures, requiring updates to OptiNiSt wrapper algorithms. CaImAn includes some backward compatibility features that allow it to interpret and convert parameters from previous versions, however, Suite2p can be more difficult to up/downgrade. 
+* However, be aware of these limitations:
+  * Version changes may require additional package dependencies
+  * Debugging is often necessary when changing versions
+  * Major version upgrades may change parameter names or structures, requiring updates to OptiNiSt wrapper algorithms. CaImAn includes some backward compatibility features that allow it to interpret and convert parameters from previous versions, however, Suite2p can be more difficult to up/downgrade. 
 
 * **Important:** You cannot change the Python version within the YAML conda environment. For example, attempting to use Python 3.8 in OptiNiSt ver2 (which uses Python 3.9) fails because Snakemake attempts to import modules from the incorrect Python version, resulting in errors.
 
