@@ -190,7 +190,13 @@ Error: raise ValueError("Snakemake requires at least Python 3.9.")
 ***
 
 Error: No such file or directory: \'C:\\\\Users\\\\ytsuc\\\\miniforge3\\\\envs\\\\optinist\\\\lib\\\\site-packages\\\\.snakemake\\\\conda\\\\a6a907c9e219cfccaab814a28c2bb50f_\\\\Lib\\\\site-packages\\\\tensorflow_estimator\\\\python\\\\estimator\\\\canned\\\\linear_optimizer\\\\python\\\\utils\\\\__pycache__\\\\sharded_mutable_dense_hashtable.cpython-39.pyc\'\n()\n\n\n', 
-*Situation: This happens when running caiman with windows native.
+* Situation: This happens when running caiman with windows native.
+* Cause: It happens because windows have LongPathsEnabled disabled by default. You need to enable LongPathsEnabled
+* Related: [Issue](https://github.com/arayabrain/barebone-studio/issues/624#issuecomment-2693997306)
+* Solution: Enable longNamePath. You can do this by the steps below.
+1. Open regedit.
+2. Move to this path. HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem
+3. Double Click LongPathsEnabled. Change the value from 0 to 1
 
 ***
 
