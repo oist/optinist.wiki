@@ -188,6 +188,12 @@ Error: raise ValueError("Snakemake requires at least Python 3.9.")
 * Solution: Downgrade to OptiNiSt version 1.3 to use python 3.8 environment, or find a version more recent version of your package that works with python 3.9. 
 
 ***
+
+Error: No such file or directory: \'C:\\\\Users\\\\ytsuc\\\\miniforge3\\\\envs\\\\optinist\\\\lib\\\\site-packages\\\\.snakemake\\\\conda\\\\a6a907c9e219cfccaab814a28c2bb50f_\\\\Lib\\\\site-packages\\\\tensorflow_estimator\\\\python\\\\estimator\\\\canned\\\\linear_optimizer\\\\python\\\\utils\\\\__pycache__\\\\sharded_mutable_dense_hashtable.cpython-39.pyc\'\n()\n\n\n', 
+*Situation: This happens when running caiman with windows native.
+
+***
+
 ## Visualize
 
 ## Record
