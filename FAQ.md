@@ -37,7 +37,9 @@ Error: Upgrading to OptiNiSt version 2
 
 Error: Python 3.8 -> 3.9 upgrade
 * Situation: Python 3.8 -> 3.9 upgrade (ver 1 -> ver 2)
-* Error log: 
+* Error log: A variety of errors may occur depending on the current development stage. One example 
+`    def __init__(self, levels: list[LogLevel], **kwargs) -> None:`
+`TypeError: 'type' object is not subscriptable`
 * Cause: Python 3.8 -> 3.9
 * Solution: For developers, it may be necessary to manually remove existing conda environments that were produced using python 3.8. This can be done:
 1. Check conda envs: `conda env list`
@@ -46,6 +48,7 @@ Error: Python 3.8 -> 3.9 upgrade
 ***
 
 #### Mac
+
 #### Windows
 * Situation: Installing developer mode with poetry. Building wheel for datrie (pyproject.toml) did not run successfully.
 * Error log: 
@@ -56,6 +59,11 @@ Error: Python 3.8 -> 3.9 upgrade
 * Solution: Go to the [Microsoft Visual C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) page. During the installation, make sure to select the "Desktop development with C++" workload.
 
 ***
+
+* Situation: Installing using developer mode on windows.
+* Error log: 'chmod' is not recognized as an internal or external command, operable program or batch file.
+* Cause: Windows needs additional install to be compatible with linux commands
+* Solution: Install unix commands. These can be found added using [Git for Windows](https://git-scm.com/downloads/win) as described on the [installation page](https://optinist.readthedocs.io/en/latest/installation/developers/native_platforms_developer.html#install-tools)
 
 #### Linux
 
