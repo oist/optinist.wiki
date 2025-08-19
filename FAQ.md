@@ -209,8 +209,8 @@ Error: No such file or directory: \'C:\\\\Users\\\\ytsuc\\\\miniforge3\\\\envs\\
 
 ***
 
-Error: 
-* Situation: Error using microscope_to_img with inscopix data taken using v2.0 software.
+Error: Error using microscope_to_img
+* Situation: Inscopix data taken using v2.0 software, but read by optinist isx version 1.0.*
 * Error log: 
 File "/app/studio/app/optinist/wrappers/optinist/visualize_utils/microscope_to_img.py", line 9, in microscope_to_img
     raw_stack = reader.get_image_stacks()  # (ch, t, y, x) or (ch, t, z, y, x)
