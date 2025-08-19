@@ -139,6 +139,7 @@ Error: pickle data was truncated
 * Solution: Not solution at this time. 
 
 ***
+
 Error: func.py died with Signals.SIGSEGV: 11
 * Situation: With Docker, suite2p freezes
 * Error log: 
@@ -205,6 +206,27 @@ Error: No such file or directory: \'C:\\\\Users\\\\ytsuc\\\\miniforge3\\\\envs\\
 1. Open regedit.
 2. Move to this path. HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem
 3. Double Click LongPathsEnabled. Change the value from 0 to 1
+
+***
+
+Error: 
+* Situation: Error using microscope_to_img with inscopix data taken using v2.0 software.
+* Error log: 
+File "/app/studio/app/optinist/wrappers/optinist/visualize_utils/microscope_to_img.py", line 9, in microscope_to_img
+    raw_stack = reader.get_image_stacks()  # (ch, t, y, x) or (ch, t, z, y, x)
+  File "/app/studio/app/optinist/microscopes/MicroscopeDataReaderBase.py", line 175, in get_image_stacks
+    return self._get_image_stacks()
+  File "/app/studio/app/optinist/microscopes/IsxdReader.py", line 166, in _get_image_stacks
+    single_plane_buffer = movie.get_frame_data(i).astype(pixel_np_dtype)
+  File "<@beartype(isx.Movie.get_frame_data) at 0x7fffe764e9d0>", line 31, in get_frame_data
+  File "/app/.snakemake/conda/bf5f9655ceba5b0d5f82c64ba921a2d3_/lib/python3.9/site-packages/isx/__init__.py", line 193, in get_frame_data
+    raise NotImplementedError(
+NotImplementedError: [UNIMPLEMENTED] Cannot extract frame from this
+        movie because frames have footers and headers.
+* Cause: 
+Importing older version of inscopix data `isx==1.0.*` in [microscope.yaml](https://github.com/oist/optinist/blob/main/studio/app/optinist/wrappers/optinist/conda/microscope.yaml)
+* Solution: 
+set `isx==2.0.*` in [microscope.yaml](https://github.com/oist/optinist/blob/main/studio/app/optinist/wrappers/optinist/conda/microscope.yaml)
 
 ***
 
